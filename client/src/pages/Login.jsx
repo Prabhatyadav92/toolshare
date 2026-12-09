@@ -56,9 +56,6 @@ export default function Login() {
             Create an account
           </Link>
         </p>
-        <p className="rounded-xl bg-stone-50 px-3 py-2 text-center text-[11px] text-stone-500">
-          Demo (after seeding): <strong>prabhat@example.com</strong> / <strong>password123</strong>
-        </p>
       </form>
     </div>
   );
