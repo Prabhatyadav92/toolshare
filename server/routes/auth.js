@@ -21,10 +21,11 @@ function publicUser(u) {
 
 router.post('/register', async (req, res, next) => {
   try {
-    const name = str(req.body.name);
-    const email = str(req.body.email).toLowerCase();
-    const password = typeof req.body.password === 'string' ? req.body.password : '';
-    const { lat, lng } = req.body;
+    const body = req.body || {};
+    const name = str(body.name);
+    const email = str(body.email).toLowerCase();
+    const password = typeof body.password === 'string' ? body.password : '';
+    const { lat, lng } = body;
 
     if (!name) return res.status(400).json({ message: 'Name is required' });
     if (!email) return res.status(400).json({ message: 'Email is required' });
@@ -38,9 +39,9 @@ router.post('/register', async (req, res, next) => {
       name,
       email,
       password,
-      locality: str(req.body.locality),
-      city: str(req.body.city),
-      country: str(req.body.country) || 'India',
+      locality: str(body.locality),
+      city: str(body.city),
+      country: str(body.country) || 'India',
       lat,
       lng,
     });
@@ -52,12 +53,13 @@ router.post('/register', async (req, res, next) => {
 
 router.post('/login', async (req, res, next) => {
   try {
-    const email = str(req.body.email).toLowerCase();
-    const password = typeof req.body.password === 'string' ? req.body.password : '';
+    const body = req.body || {};
+    const email = str(body.email).toLowerCase();
+    const password = typeof body.password === 'string' ? body.password : '';
     if (!email || !password) return res.status(400).json({ message: 'Email and password required' });
 
     const user = await User.findOne({ email }).select('+password');
-    if (!user || !(await user.matchPassword(password))) {
+    if (!user || !user.password || !(await user.matchPassword(password))) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
     res.json({ token: signToken(user._id), user: publicUser(user) });

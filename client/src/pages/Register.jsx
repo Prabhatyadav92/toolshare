@@ -1,16 +1,22 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../AuthContext.jsx';
 
 const field = 'w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm focus:bg-white focus:ring-2 focus:ring-emerald-700 focus:outline-none';
 const label = 'mb-1 block text-xs font-bold text-stone-700';
 
 export default function Register() {
-  const { register } = useAuth();
+  const { user, loading, register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from || '/dashboard';
   const [form, setForm] = useState({ name: '', email: '', password: '', city: '', locality: '', country: 'India' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  if (!loading && user) {
+    return <Navigate to={from} replace />;
+  }
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
@@ -20,7 +26,7 @@ export default function Register() {
     setBusy(true);
     try {
       await register(form);
-      navigate('/dashboard');
+      navigate(from, { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {

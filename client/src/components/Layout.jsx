@@ -55,17 +55,17 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-lg ring-4 shadow-emerald-900/20 ring-emerald-50">
-            <Wrench className="h-5 w-5 -rotate-45" />
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white shadow-lg ring-4 shadow-emerald-900/20 ring-emerald-50 sm:h-11 sm:w-11">
+            <Wrench className="h-4 w-4 -rotate-45 sm:h-5 sm:w-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-2xl font-black tracking-tight text-stone-900">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="truncate text-xl font-black tracking-tight text-stone-900 sm:text-2xl">
                 Tool<span className="text-emerald-700">Share</span>
               </span>
-              <span className="rounded-md border border-orange-200/70 bg-orange-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-orange-800 uppercase">
+              <span className="hidden rounded-md border border-orange-200/70 bg-orange-100 px-2 py-0.5 text-[10px] font-bold tracking-wider text-orange-800 uppercase sm:inline-block">
                 India
               </span>
             </div>
@@ -90,10 +90,10 @@ export function Header() {
           )}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            className="rounded-xl p-2.5 text-stone-600 hover:bg-stone-100 lg:hidden"
+            className="rounded-xl p-2 text-stone-600 hover:bg-stone-100 sm:p-2.5 lg:hidden"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
           >
@@ -101,7 +101,7 @@ export function Header() {
           </button>
           <Link
             to="/tools/new"
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-800 px-4 py-2.5 text-sm font-medium text-white shadow-md transition-all hover:from-emerald-800 hover:to-emerald-900 hover:shadow-lg active:scale-[0.98]"
+            className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-800 px-3 py-2 text-xs font-medium text-white shadow-md transition-all hover:from-emerald-800 hover:to-emerald-900 hover:shadow-lg active:scale-[0.98] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm"
           >
             <PlusCircle className="h-4 w-4" />
             <span className="hidden sm:inline">Lend a Tool</span>
@@ -112,7 +112,7 @@ export function Header() {
             <>
               <button
                 onClick={() => navigate('/dashboard')}
-                className="relative rounded-xl p-2.5 text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900"
+                className="relative rounded-xl p-2 text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 sm:p-2.5"
                 title={pending ? `${pending} pending request(s)` : 'Dashboard'}
               >
                 <Bell className="h-5 w-5" />
@@ -122,11 +122,11 @@ export function Header() {
                   </span>
                 )}
               </button>
-              <div className="flex items-center gap-2 border-l border-stone-200 pl-2 sm:pl-3">
+              <div className="flex items-center gap-1.5 border-l border-stone-200 pl-1.5 sm:gap-2 sm:pl-3">
                 <Link
                   to="/dashboard"
                   title={user.name}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-900 ring-2 ring-emerald-600/20"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-900 ring-2 ring-emerald-600/20 sm:h-9 sm:w-9"
                 >
                   {initials(user.name)}
                 </Link>
@@ -135,7 +135,7 @@ export function Header() {
                     logout();
                     navigate('/');
                   }}
-                  className="rounded-xl p-2 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900"
+                  className="rounded-xl p-1.5 text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 sm:p-2"
                   title="Log out"
                 >
                   <LogOut className="h-4 w-4" />
@@ -143,8 +143,8 @@ export function Header() {
               </div>
             </>
           ) : (
-            <div className="flex items-center gap-1 border-l border-stone-200 pl-2 sm:gap-2 sm:pl-3">
-              <Link to="/login" className="rounded-xl px-3 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100">
+            <div className="flex items-center gap-1 border-l border-stone-200 pl-1.5 sm:gap-2 sm:pl-3">
+              <Link to="/login" className="rounded-xl px-2.5 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-100 sm:px-3 sm:text-sm">
                 Login
               </Link>
               <Link

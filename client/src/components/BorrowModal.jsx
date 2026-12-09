@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { X, Calendar, Info, CheckCircle2, Sparkles } from 'lucide-react';
 import { api, inr, todayISO } from '../api.js';
 import { useAuth } from '../AuthContext.jsx';
@@ -13,6 +13,7 @@ const addDays = (iso, n) => {
 
 export default function BorrowModal({ tool, onClose, onDone }) {
   const { user } = useAuth();
+  const location = useLocation();
   const [startDate, setStartDate] = useState(todayISO());
   const [endDate, setEndDate] = useState(addDays(todayISO(), 1));
   const [message, setMessage] = useState('');
@@ -83,10 +84,10 @@ export default function BorrowModal({ tool, onClose, onDone }) {
             <p className="font-semibold text-stone-900">Log in to borrow this tool</p>
             <p className="mt-1 text-sm text-stone-500">It only takes a minute to create an account.</p>
             <div className="mt-5 flex justify-center gap-3">
-              <Link to="/login" className="rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">
+              <Link to="/login" state={{ from: location.pathname }} className="rounded-xl bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">
                 Log in
               </Link>
-              <Link to="/register" className="rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-50">
+              <Link to="/register" state={{ from: location.pathname }} className="rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-semibold text-stone-800 hover:bg-stone-50">
                 Sign up
               </Link>
             </div>
